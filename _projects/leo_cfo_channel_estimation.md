@@ -1,7 +1,7 @@
 ---
 layout: page
 title: CFO and Channel Estimation for Dual-Polarized Hybrid LEO Multiuser MIMO–OFDM Uplinks
-description: Estimating each earth station's residual frequency offset and channel on a satellite uplink with imperfect Doppler precompensation, hybrid dual-polarized arrays, and nonlinear power amplifiers.
+description: Estimating each earth station's residual frequency offset and channel on a satellite uplink with imperfect Doppler precompensation, hybrid dual-polarized arrays, and nonlinear power amplifiers, simulated with 3GPP NTN channel models.
 img: assets/img/projects/leo/card_leo_uplink.png
 importance: 3
 ---
@@ -40,7 +40,11 @@ importance: 3
     </div>
   </div>
 </div>
-<p style="font-size: 0.8rem; text-align: center; opacity: 0.8;">Default scenario in the manuscript.</p>
+<p style="font-size: 0.8rem; text-align: center; opacity: 0.8;">Default scenario in the manuscript, based on 3GPP TR 38.811 and TR 38.821.</p>
+
+### Simulated with 3GPP NTN models
+
+The simulations are built on the 3GPP non-terrestrial network (NTN) specifications for 5G New Radio (NR). Channel profiles, delay spreads, and shadowing come from 3GPP TR 38.811, and the receiver noise density comes from TR 38.821. The uplink uses satellite band n256 with NR numerology: a 10&nbsp;MHz channel, 30&nbsp;kHz subcarrier spacing, and 24 resource blocks. The pilots are placed as DM-RS and SRS symbols in a 14-symbol slot. The estimator is tested on three NTN tapped-delay-line profiles: NTN-TDL-A100, NTN-TDL-C5, and NTN-TDL-D.
 
 ### The problem
 
