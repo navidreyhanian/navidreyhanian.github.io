@@ -10,6 +10,14 @@ importance: 5
 
 I am a Wireless Systems Architect in Cisco's Enterprise Networking product group (at Cisco since 2022), developing signal processing algorithms for wireless networks. The work runs from algorithm design through production code in C/C++ and Python.
 
+### UWB asset tracking
+
+Cisco Asset Tracking won [Best Ultra-wideband Solution at the Wi-Fi NOW Awards 2026](https://wifinowglobal.com/news-and-blog/big-and-small-names-shine-as-fifteen-wifi-now-awards-2026-winners-announced/). I was the architect of the location engine behind it, which works out where an asset is with sub-meter precision.
+
+UWB positioning is a geometry problem. Each time-difference-of-arrival (TDoA) measurement places the tag on a hyperbola, and the engine solves the system of hyperbolic equations to find where they intersect. In real buildings, noise, multipath, and non-line-of-sight errors corrupt those measurements, and making the solver hold up under them was one of the hardest parts of the work.
+
+Rabe Arshad worked on device calibration and the UWB survey tool, and brought customer feedback into development. Peiman Amini and Guru Beedu led the effort.
+
 ### Highlights
 
 - **GNSS receiver.** Designed and developed a GNSS receiver that combines a Kalman filter with raw pseudorange measurements and Gauss-Newton optimization for more accurate and robust positioning.
