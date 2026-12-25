@@ -155,7 +155,7 @@ Long links also push the station's power amplifier close to saturation, where it
 
 ### Runtime
 
-An earlier GPU implementation of the estimator took a median of **86&nbsp;ms** per channel, with a range of 54.5 to 109.2&nbsp;ms over 18 runs on one NVIDIA RTX A6000. This was measured with 10 earth stations, 512 subcarriers, and three 16-QAM pilot symbols, and it includes all estimation stages and CPU–GPU transfers. The version used for the accuracy results on this page does more work per channel and has not been timed on a GPU yet.
+An earlier GPU implementation of the estimator took a median of **86&nbsp;ms** per channel, with a range of 54.5 to 109.2&nbsp;ms on one NVIDIA RTX A6000. This was measured with 10 earth stations, 512 subcarriers, and three 16-QAM pilot symbols, and it includes all estimation stages and CPU–GPU transfers. The version used for the accuracy results on this page does more work per channel and has not been timed on a GPU yet.
 
 ### Simulation testbed
 

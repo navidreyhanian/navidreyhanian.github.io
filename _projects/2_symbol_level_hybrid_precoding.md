@@ -178,7 +178,7 @@ _All results and figures are from arXiv:2604.17853v1. The system diagram is adap
 
 <div class="proj-part" data-part="digital" markdown="1" style="display: none;">
 
-**Paper:** N. Reyhanian, P. Ramezani, and E. Björnson, "Mask-Compliant Clipping-Aware Precoding for Multi-User MIMO-OFDM Systems," accepted at **IEEE GLOBECOM 2026**, Symposium on Signal Processing for Communications. [arXiv:2608.03014](https://arxiv.org/abs/2608.03014v1) ([PDF](https://arxiv.org/pdf/2608.03014v1)).
+**Paper:** N. Reyhanian, P. Ramezani, and E. Björnson, "Mask-Compliant Clipping-Aware Precoding for Multi-User MIMO-OFDM Systems," accepted at **IEEE GLOBECOM 2026**, Symposium on Signal Processing for Communications. [arXiv:2608.03014](https://arxiv.org/abs/2608.03014v1) ([PDF](https://arxiv.org/pdf/2608.03014v1), [slides](/assets/pdf/globecom2026_slides.pdf)).
 
 <div class="row text-center mt-4 mb-1">
   <div class="col-6 col-md-3 mb-3">
