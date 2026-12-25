@@ -1,12 +1,14 @@
 ---
 layout: page
 title: CFO and Channel Estimation for Dual-Polarized Hybrid LEO Multiuser MIMO–OFDM Uplinks
-description: Estimating each earth station's residual frequency offset and channel on a satellite uplink with imperfect Doppler precompensation, hybrid dual-polarized arrays, and nonlinear power amplifiers, simulated with 3GPP NTN channel models.
+description: Frequency offset and channel estimation for a 5G NR satellite uplink, evaluated with 3GPP NTN channel models, NR numerology, and satellite band n256.
 img: assets/img/projects/leo/card_leo_uplink.png
 importance: 3
 ---
 
 **Manuscript:** N. Reyhanian, P. Ramezani, A. Kalantari, and E. Björnson, "CFO and Channel Estimation for Dual-Polarized Hybrid LEO Multiuser MIMO–OFDM Uplinks," journal manuscript. _The estimation method will be shared after publication. This page describes the problem, the scenario studied, and the simulation results._
+
+**Standards basis:** 3GPP NTN for 5G NR · TR 38.811 channel models · TR 38.821 noise and propagation assumptions · satellite band n256 · DM-RS and SRS pilots
 
 <div class="row justify-content-sm-center">
     <div class="col-md-8 mt-3">
@@ -42,9 +44,20 @@ importance: 3
 </div>
 <p style="font-size: 0.8rem; text-align: center; opacity: 0.8;">Default scenario in the manuscript, based on 3GPP TR 38.811 and TR 38.821.</p>
 
-### Simulated with 3GPP NTN models
+### 3GPP NTN simulation setup
 
-The simulations are built on the 3GPP non-terrestrial network (NTN) specifications for 5G New Radio (NR). Channel profiles, delay spreads, and shadowing come from 3GPP TR 38.811, and the receiver noise density comes from TR 38.821. The uplink uses satellite band n256 with NR numerology: a 10&nbsp;MHz channel, 30&nbsp;kHz subcarrier spacing, and 24 resource blocks. The pilots are placed as DM-RS and SRS symbols in a 14-symbol slot. The estimator is tested on three NTN tapped-delay-line profiles: NTN-TDL-A100, NTN-TDL-C5, and NTN-TDL-D.
+The simulation scenario is built on 3GPP's work on non-terrestrial networks (NTN) for 5G New Radio (NR). The table lists what each part of the simulation takes from 3GPP.
+
+| Simulation element | 3GPP basis |
+| :--- | :--- |
+| Channel profiles | NTN-TDL-D by default, also NTN-TDL-A100 and NTN-TDL-C5 (TR 38.811, Sec. 6.9.2) |
+| Delay spread | Elevation-dependent values (TR 38.811, Table 6.7.2-3a) |
+| Shadowing | Urban line of sight, 4&nbsp;dB standard deviation (TR 38.811, Table 6.6.2-2) |
+| Receiver noise density | −199.7&nbsp;dBW/Hz (TR 38.821) |
+| Atmospheric absorption | Below 0.1&nbsp;dB at the simulated elevations, so neglected (TR 38.821) |
+| Carrier | 2&nbsp;GHz uplink in NR satellite band n256 |
+| Numerology | 10&nbsp;MHz channel, 30&nbsp;kHz subcarrier spacing, 24 resource blocks |
+| Pilots | One DM-RS and two SRS symbols in a 14-symbol slot |
 
 ### The problem
 
@@ -93,7 +106,7 @@ Long links also push the station's power amplifier close to saturation, where it
     </div>
   </div>
 </div>
-<p style="font-size: 0.8rem; text-align: center; opacity: 0.8;">10 earth stations, three pilot symbols, 30 channel realizations.</p>
+<p style="font-size: 0.8rem; text-align: center; opacity: 0.8;">3GPP NTN-TDL-D channel for ground terminals, line of sight for aircraft. 10 earth stations, three pilot symbols, 30 channel realizations.</p>
 
 <div class="row">
     <div class="col-md-6 mt-3">
@@ -114,7 +127,7 @@ Long links also push the station's power amplifier close to saturation, where it
     <div class="col-md-6 mt-3">
         {% include figure.liquid path="assets/img/projects/leo/channel_profiles.png" title="Channel NMSE for different fading laws and channel profiles" class="img-fluid rounded z-depth-1" zoomable=true %}
         <div class="caption">
-            Channel error at 15&nbsp;dBW with ground terminals only. Changing the first tap from Rayleigh to strongly Ricean (top) moves the proposed estimator by about 0.2&nbsp;dB. Across three 3GPP satellite channel profiles (bottom), it is 4.0 to 8.7&nbsp;dB below the two benchmarks.
+            Channel error at 15&nbsp;dBW with ground terminals only. Changing the first tap from Rayleigh to strongly Ricean (top) moves the proposed estimator by about 0.2&nbsp;dB. Across the 3GPP NTN-TDL-A100, C5, and D profiles (bottom), it is 4.0 to 8.7&nbsp;dB below the two benchmarks.
         </div>
     </div>
     <div class="col-md-6 mt-3">
