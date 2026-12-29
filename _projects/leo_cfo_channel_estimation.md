@@ -155,7 +155,18 @@ Long links also push the station's power amplifier close to saturation, where it
 
 ### Runtime
 
-An earlier GPU implementation of the estimator took a median of **86&nbsp;ms** per channel, with a range of 54.5 to 109.2&nbsp;ms on one NVIDIA RTX A6000. This was measured with 10 earth stations, 512 subcarriers, and three 16-QAM pilot symbols, and it includes all estimation stages and CPU–GPU transfers. The version used for the accuracy results on this page does more work per channel and has not been timed on a GPU yet.
+A CUDA implementation of the estimator takes **15.7&nbsp;ms** per channel on average and 12.5&nbsp;ms in median on one NVIDIA RTX A6000. It was timed on 2,500 new channel realizations, 500 at each transmit power, with 10 earth stations and three pilot symbols. Each channel was estimated on its own, without a starting point from an earlier channel.
+
+<div class="row justify-content-sm-center">
+    <div class="col-md-8 mt-3">
+        {% include figure.liquid path="assets/img/projects/leo/runtime_cdf.png" title="CDF of the GPU run time per channel" class="img-fluid rounded z-depth-1" zoomable=true %}
+        <div class="caption">
+            Cumulative distribution of the run time per channel, on a logarithmic time axis. Each channel counts once, with the median of three timed runs. Over all powers, 83% of channels finish within 20&nbsp;ms, 95% within 32.2&nbsp;ms, and 99% within 59.7&nbsp;ms. The slowest took 587&nbsp;ms. The mean grows from 9.3&nbsp;ms at 0&nbsp;dBW to 23.1&nbsp;ms at 20&nbsp;dBW.
+        </div>
+    </div>
+</div>
+
+The times include pilot preprocessing and CPU–GPU transfers. They leave out the one-time receiver and CUDA setup, signal generation, and performance evaluation.
 
 ### Simulation testbed
 
