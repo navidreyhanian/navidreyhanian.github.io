@@ -159,7 +159,7 @@ A CUDA implementation of the estimator takes **15.7&nbsp;ms** per channel on ave
 
 <div class="row justify-content-sm-center">
     <div class="col-md-8 mt-3">
-        {% include figure.liquid path="assets/img/projects/leo/runtime_cdf.png" title="CDF of the GPU run time per channel" class="img-fluid rounded z-depth-1" zoomable=true %}
+        {% include figure.liquid path="assets/img/projects/leo/runtime_cdf_by_power.png" title="CDF of the GPU run time per channel" class="img-fluid rounded z-depth-1" zoomable=true %}
         <div class="caption">
             Cumulative distribution of the run time per channel, on a logarithmic time axis. Each channel counts once, with the median of three timed runs. Over all powers, 83% of channels finish within 20&nbsp;ms, 95% within 32.2&nbsp;ms, and 99% within 59.7&nbsp;ms. The slowest took 587&nbsp;ms. The mean grows from 9.3&nbsp;ms at 0&nbsp;dBW to 23.1&nbsp;ms at 20&nbsp;dBW.
         </div>
